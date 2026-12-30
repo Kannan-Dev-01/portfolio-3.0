@@ -1,0 +1,150 @@
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="top wrap">
+  <a class="name" href="#top">{{ person.name }}</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <a [href]="person.resume" target="_blank" rel="noopener">Resume (PDF)</a>
+    @if (theme(); as t) {
+      <button type="button" class="theme" (click)="toggleTheme()" [attr.aria-label]="'Switch to ' + (t === 'dark' ? 'light' : 'dark') + ' theme'">
+        {{ t === 'dark' ? 'Light' : 'Dark' }}
+      </button>
+    }
+  </nav>
+</header>
+
+<main id="top">
+  <section class="intro wrap" aria-labelledby="intro-title">
+    <div class="intro-text">
+      <h1 id="intro-title">I build Angular apps that clinic staff use all day.</h1>
+      <p class="lede">
+        I'm Gokulakannan, a software engineer in {{ person.city }}. For almost two years at Muoooum Software I've
+        built the screens of an eight-app clinic suite and the component library behind it. Outside work I make small
+        offline Android apps for problems I actually have.
+      </p>
+      <p class="status"><span class="dot" aria-hidden="true"></span>{{ person.status }}</p>
+    </div>
+    <figure class="portrait">
+      <img src="assets/images/home/goku-profile.webp" width="847" height="1352" alt="Gokulakannan A" />
+    </figure>
+  </section>
+
+  <section id="work" class="block wrap" aria-labelledby="work-title">
+    <h2 id="work-title" class="label">Selected work</h2>
+    <div class="body">
+      @for (item of work; track item.id) {
+        <article class="item" [id]="item.id">
+          <header class="item-head">
+            <h3>{{ item.title }}</h3>
+            <p class="meta">{{ item.meta }}</p>
+          </header>
+          <p>{{ item.summary }}</p>
+          <p class="part"><strong>My part.</strong> {{ item.myPart }}</p>
+          <p class="stack">{{ item.stack }}</p>
+
+          @if (item.phoneShots; as shots) {
+            <div class="phones" role="list">
+              @for (s of shots; track s.src) {
+                <img role="listitem" [src]="s.src" [alt]="s.alt" width="416" height="900" loading="lazy" />
+              }
+            </div>
+          }
+
+          @if (item.siteShots; as shots) {
+            <div class="sites">
+              @for (s of shots; track s.src) {
+                <figure>
+                  <a [href]="s.link" target="_blank" rel="noopener">
+                    <img [src]="s.src" [alt]="s.alt" width="1440" height="900" loading="lazy" />
+                  </a>
+                  <figcaption>
+                    <a [href]="s.link" target="_blank" rel="noopener">{{ s.caption }}&nbsp;<span aria-hidden="true">↗</span></a>
+                  </figcaption>
+                </figure>
+              }
+            </div>
+          }
+
+          @if (item.links; as links) {
+            <p class="links">
+              @for (l of links; track l.href) {
+                <a [href]="l.href" target="_blank" rel="noopener">{{ l.label }}&nbsp;<span aria-hidden="true">↗</span></a>
+              }
+            </p>
+          }
+          @if (item.note) {
+            <p class="note">{{ item.note }}</p>
+          }
+        </article>
+      }
+
+      <div class="also">
+        <h3>Also</h3>
+        <dl>
+          @for (s of smallerWork; track s.title) {
+            <dt>{{ s.title }}</dt>
+            <dd>{{ s.text }}</dd>
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="block wrap" aria-labelledby="exp-title">
+    <h2 id="exp-title" class="label">Experience</h2>
+    <div class="body">
+      @for (e of experience; track e.title) {
+        <div class="job">
+          <p class="when">{{ e.when }}</p>
+          <div>
+            <h3>{{ e.title }}</h3>
+            <p class="where">{{ e.where }}</p>
+            <ul>
+              @for (p of e.points; track p) {
+                <li>{{ p }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="block wrap" aria-labelledby="skills-title">
+    <h2 id="skills-title" class="label">Tools</h2>
+    <div class="body skills">
+      @for (g of skills; track g.heading) {
+        <div>
+          <h3>{{ g.heading }}</h3>
+          <ul>
+            @for (i of g.items; track i) {
+              <li>{{ i }}</li>
+            }
+          </ul>
+          @if (g.note) {
+            <p class="note">{{ g.note }}</p>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <section id="contact" class="block wrap" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="label">Contact</h2>
+    <div class="body">
+      <p class="ask">Hiring for a frontend role? Write to me at <a [href]="'mailto:' + person.email">{{ person.email }}</a>.</p>
+      <ul class="contact">
+        <li><span>Phone</span><a [href]="person.phoneHref">{{ person.phone }}</a></li>
+        <li><span>LinkedIn</span><a [href]="person.linkedin" target="_blank" rel="noopener">gokulakannan03</a></li>
+        <li><span>GitHub</span><a [href]="person.github" target="_blank" rel="noopener">Kannan-Dev-01</a></li>
+        <li><span>Resume</span><a [href]="person.resume" target="_blank" rel="noopener">One-page PDF</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p>© {{ year }} {{ person.name }} · Built with Angular · <a href="https://github.com/Kannan-Dev-01/portfolio-3.0" target="_blank" rel="noopener">Source</a></p>
+</footer>
